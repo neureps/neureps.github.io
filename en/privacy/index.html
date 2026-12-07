@@ -61,7 +61,7 @@
         content of your message when you contact us by email</li>
         <li><strong>Information we collect automatically</strong>: <strong>anonymous usage
         statistics</strong> to improve the app (which screens and features were used, how far
-        initial setup progressed, and device type, OS version, language, and approximate region),
+        initial setup progressed, and device type and model, OS version, app version, language, and approximate region),
         collected through Google Analytics for Firebase. Your content — photos and videos,
         captions, comments and replies, and your nickname — is never included and never leaves
         your device. We operate no account system, so these statistics are not used to identify
@@ -133,8 +133,15 @@
       transferred outside your country, e.g. to Google servers in the United States).</p>
       <ul>
         <li>What is sent: usage records such as screen and feature names, step numbers, and counts
-        grouped into ranges, plus device information Firebase collects automatically (device type,
-        OS version, language, approximate region, and an app-instance identifier).</li>
+        grouped into ranges, plus information Firebase collects automatically: device information
+        (device brand, model and category, OS and OS version, app version, language, approximate
+        location at the country, region and city level, and an app-instance identifier) and basic
+        events such as app install, launch and engagement time.</li>
+        <li>On Android, when you complete an in-app purchase through Google Play, Firebase
+        automatically records a purchase event (product ID, price, currency and quantity). This
+        automatic record cannot be turned off separately; it is not recorded when "Share usage
+        statistics" is off or in regions that require consent. Payment details such as your payment
+        method are not included.</li>
         <li>Photos and videos, captions, comments and replies, your nickname, file names, and photo
         tags are never sent.</li>
         <li>Usage statistics do not collect advertising identifiers and are not used for ad

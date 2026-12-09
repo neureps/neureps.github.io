@@ -25,7 +25,7 @@
     }
   },
   "pages": {
-    "": [["#about", "about"], ["#services", "services"], ["#apps", "apps"], ["#music", "music"], ["#contact", "contact"]],
+    "": [["#about", "about"], ["#services", "services"], ["#apps", "apps"], ["#contact", "contact"]],
     "warmly": [["#features", "features"], ["#friends", "friends"], ["#privacy", "app_privacy"], ["/support/", "support"]],
     "music": [["#series", "series"], ["#notes", "notes"], ["#listen", "listen"], ["/warmly/", "warmly"], ["/support/", "support"]],
     "privacy": [["/#about", "about"], ["/#services", "services"], ["/support/", "support"]],

@@ -1,0 +1,2 @@
+          <p><span class="phrase">첫 번째 앱 <a href="/warmly/"><strong>온기(Warmly)</strong></a>를 출시했고,</span>
+          <span class="phrase">AI 음악 채널 <a href="/music/"><strong>뉴렙스 뮤직(Neurepsic)</strong></a>을 함께 운영하고 있습니다.</span>

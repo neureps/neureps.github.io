@@ -168,6 +168,8 @@ const server = http.createServer(async (request, response) => {
         await visit(page, url);
         assert.equal(new URL(page.url()).pathname, url);
         assert.equal(await page.locator('.nav-toggle').getAttribute('aria-controls'), 'site-nav');
+        // The home page must offer no way into the music pages.
+        if (route === '/') assert.equal(await page.locator('#music, .music-home-banner, a[href*="/music"], [src*="/music"]').count(), 0);
         assert.deepEqual(await page.locator('img').evaluateAll(es => es.filter(e => !e.complete || !e.naturalWidth).map(e => e.src)), []);
         for (const width of [320, 375, 660, 700, 768, 1024, 1440]) {
           await page.setViewportSize({ width, height: 900 });
@@ -180,7 +182,6 @@ const server = http.createServer(async (request, response) => {
     const variant = await page.locator('.warmly-home-banner').getAttribute('data-banner-variant');
     await page.reload({ waitUntil: 'networkidle' });
     assert.notEqual(await page.locator('.warmly-home-banner').getAttribute('data-banner-variant'), variant);
-    assert.equal(await page.locator('.music-home-banner').getAttribute('data-banner-variant'), variant === '2' ? '3' : '2');
     checks++;
     await context.close();
     assert.deepEqual(runtimeErrors, []);

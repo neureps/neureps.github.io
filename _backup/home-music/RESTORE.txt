@@ -1,0 +1,18 @@
+홈(첫 페이지)의 뉴렙스 뮤직 노출 백업 — 2026-12-09 홈에서만 내림
+
+뮤직 페이지(/music/, /en/music/)와 /assets/music/ 은 그대로 살아 있다.
+홈에서는 뮤직으로 가는 링크·설명을 모두 뺐고, 뺀 원문을 여기에 둔다.
+이 디렉터리는 `_`로 시작해 GitHub Pages(Jekyll, legacy build)가 배포하지 않는다.
+
+담긴 것
+  home-section.{ko,en}.html.txt     홈의 <section id="music"> 원문 (#apps 섹션과 #contact 섹션 사이)
+  about-sentence.{ko,en}.html.txt   홈 회사 소개(#about)의 뮤직 언급 문장 원문
+
+함께 바뀐 것
+  site/layout.json   홈 메뉴에서 ["#music", "music"] 항목 제거
+  tests/browser.cjs  홈에 뮤직 링크가 없음을 검사 (되살리면 이 검사를 빼야 한다)
+
+되살리기
+  가장 쉬운 길: 이 백업을 만든 커밋을 `git revert` 한다.
+  수동: 위 원문을 index.html, en/index.html 에 되돌리고 layout.json 홈 메뉴에 항목을 넣은 뒤
+        `python3 tools/render_layout.py && python3 tools/check_site.py` 를 돌린다.

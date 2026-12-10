@@ -168,8 +168,13 @@ const server = http.createServer(async (request, response) => {
         await visit(page, url);
         assert.equal(new URL(page.url()).pathname, url);
         assert.equal(await page.locator('.nav-toggle').getAttribute('aria-controls'), 'site-nav');
-        // The home page must offer no way into the music or models pages.
-        if (route === '/') assert.equal(await page.locator('#music, .music-home-banner, a[href*="/music"], [src*="/music"], #models, a[href*="/models"]').count(), 0);
+        // The home page must offer no way into the music pages.
+        if (route === '/') assert.equal(await page.locator('#music, .music-home-banner, a[href*="/music"], [src*="/music"]').count(), 0);
+        // The home page links to the models page from its menu and its banner.
+        if (route === '/') {
+          assert.equal(await page.locator('.site-nav a[href="#models"]').count(), 1);
+          assert.equal(await page.locator('#models .models-home-banner').getAttribute('href'), url + 'models/');
+        }
         assert.deepEqual(await page.locator('img').evaluateAll(es => es.filter(e => !e.complete || !e.naturalWidth).map(e => e.src)), []);
         for (const width of [320, 375, 660, 700, 768, 1024, 1440]) {
           await page.setViewportSize({ width, height: 900 });

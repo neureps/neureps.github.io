@@ -2121,6 +2121,111 @@ html[lang="en"] .warmly-hero-copy h1 { flex-direction: row; }
   .model-tagline { font-size: 17.5px; }
 }
 
+/* home: models banner — sits under the apps section and links to /models/ */
+.models-home-banner {
+  position: relative;
+  display: block;
+  height: 250px;
+  overflow: hidden;
+  border: 1px solid #d3dcc9;
+  border-radius: 15px;
+  background: #eef2e8;
+  box-shadow: 0 12px 34px rgba(59, 50, 44, 0.08);
+  color: var(--ink);
+  isolation: isolate;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.models-home-banner:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(59, 50, 44, 0.13);
+}
+.models-home-banner:focus-visible { outline: 3px solid var(--leaf-deep); outline-offset: 4px; }
+.models-home-banner-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 52%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 32px;
+  line-height: 1.25;
+}
+.models-banner-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--leaf-deep);
+  line-height: 1;
+}
+.models-banner-brand svg { width: 24px; height: 24px; flex: 0 0 auto; }
+.models-banner-brand b {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: var(--display-weight);
+  letter-spacing: -.01em;
+}
+.models-home-banner-copy > strong {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.models-home-banner-copy > small {
+  margin: 9px 0 20px;
+  color: #5d6658;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.models-home-banner-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--leaf-deep);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 5px 14px rgba(40, 66, 47, 0.18);
+}
+.models-home-banner-visual {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 44%;
+  overflow: hidden;
+}
+.models-home-banner-visual::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto 0 0;
+  width: 34%;
+  background: linear-gradient(90deg, #eef2e8 0%, rgba(238,242,232,.9) 24%, rgba(238,242,232,0) 100%);
+  pointer-events: none;
+}
+.models-home-banner-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+
+@media (max-width: 640px) {
+  .models-home-banner { height: 220px; border-radius: 12px; }
+  .models-home-banner-copy { width: 60%; padding: 18px 16px; }
+  .models-banner-brand { gap: 6px; margin-bottom: 9px; }
+  .models-banner-brand svg { width: 19px; height: 19px; }
+  .models-banner-brand b { font-size: 20px; }
+  .models-home-banner-copy > strong { font-size: 15px; }
+  .models-home-banner-copy > small { margin: 7px 0 11px; font-size: 10.5px; }
+  .models-home-banner-cue { min-height: 29px; padding: 6px 11px; font-size: 10.5px; }
+  .models-home-banner-visual { left: 48%; }
+  .models-home-banner-visual img { object-position: 68% center; }
+}
+
 /* Keep motion overrides after all component and open-state rules. */
 @media (prefers-reduced-motion: reduce) {
   .eq-bar { animation: none; }
@@ -2131,5 +2236,5 @@ html[lang="en"] .warmly-hero-copy h1 { flex-direction: row; }
   .music-home-banner, .music-banner-scene, .music-btn-primary,
   .music-series-card, .series-banner-art img, .series-cta-btn,
   .video-card, .video-card-thumb img, .video-play-btn,
-  .music-final-btn, .models-index a { transition: none; }
+  .music-final-btn, .models-index a, .models-home-banner { transition: none; }
 }

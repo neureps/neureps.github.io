@@ -160,7 +160,7 @@ const server = http.createServer(async (request, response) => {
     checks++;
 
     // All pages retain valid controls, images and layout at seven screen widths.
-    const routes = ['/', '/warmly/', '/music/', '/privacy/', '/support/'];
+    const routes = ['/', '/warmly/', '/music/', '/models/', '/privacy/', '/support/'];
     for (const lang of ['ko', 'en']) {
       await choose(page, lang);
       for (const route of routes) {
@@ -168,8 +168,8 @@ const server = http.createServer(async (request, response) => {
         await visit(page, url);
         assert.equal(new URL(page.url()).pathname, url);
         assert.equal(await page.locator('.nav-toggle').getAttribute('aria-controls'), 'site-nav');
-        // The home page must offer no way into the music pages.
-        if (route === '/') assert.equal(await page.locator('#music, .music-home-banner, a[href*="/music"], [src*="/music"]').count(), 0);
+        // The home page must offer no way into the music or models pages.
+        if (route === '/') assert.equal(await page.locator('#music, .music-home-banner, a[href*="/music"], [src*="/music"], #models, a[href*="/models"]').count(), 0);
         assert.deepEqual(await page.locator('img').evaluateAll(es => es.filter(e => !e.complete || !e.naturalWidth).map(e => e.src)), []);
         for (const width of [320, 375, 660, 700, 768, 1024, 1440]) {
           await page.setViewportSize({ width, height: 900 });

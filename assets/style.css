@@ -1918,6 +1918,209 @@ html[lang="en"] .warmly-hero-copy h1 { flex-direction: row; }
   }
 }
 
+/* ==========================================================================
+   Neureps Models — /models/ and /en/models/
+   ========================================================================== */
+
+.models-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 88px 0 76px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(141, 190, 141, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse at 6% 100%, rgba(138, 122, 112, 0.1) 0%, transparent 55%);
+}
+.models-kicker {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--leaf-deep);
+}
+.models-hero h1 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.4;
+  margin: 14px 0 20px;
+  max-width: 18em;
+  text-wrap: balance;
+}
+.models-hero h1 em { font-style: normal; color: var(--leaf-deep); }
+.models-lead { max-width: 38em; color: var(--ink-soft); }
+
+.models-index {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 44px;
+}
+.models-index a {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  color: var(--ink);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.models-index a:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--leaf); }
+.models-index small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--trunk);
+}
+.models-index b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 23px;
+  margin: 2px 0 4px;
+}
+.models-index span { display: block; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+
+.models-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.models-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: var(--leaf-deep);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.models-chips span.plain { background: var(--card); border: 1px solid var(--line); color: var(--ink-soft); }
+.models-chips svg { width: 13px; height: 13px; color: var(--leaf); }
+
+.models-promise { background: #eef2e8; scroll-margin-top: 64px; }
+.models-promise .section-head { margin-bottom: 32px; }
+.models-promise-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.models-promise-card {
+  background: var(--card);
+  border: 1px solid #d9e3d2;
+  border-radius: 14px;
+  padding: 30px 30px 28px;
+}
+.models-promise-card small {
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--leaf-deep);
+}
+.models-promise-card h3 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 25px;
+  line-height: 1.45;
+  margin: 6px 0 12px;
+}
+.models-promise-card p { font-size: 15.5px; color: var(--ink-soft); }
+.models-promise-card p + p { margin-top: 0.7em; }
+.models-promise-card strong { color: var(--ink); font-weight: 600; }
+
+.model-section { scroll-margin-top: 64px; }
+.model-status.model-license { background: var(--leaf-deep); color: #fff; }
+.model-status.model-license::before { background: var(--leaf); }
+.model-section .section-head { margin-bottom: 32px; }
+.model-section .section-head h2 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: clamp(28px, 4vw, 38px);
+}
+.model-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #eef2e8;
+  color: var(--leaf-deep);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.model-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--leaf);
+}
+.model-tagline {
+  margin-top: 10px;
+  max-width: 30em;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.model-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.model-layout .prose { max-width: none; }
+.model-points { list-style: none; margin-top: 22px; }
+.model-points li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--ink-soft);
+}
+.model-points li + li { margin-top: 10px; }
+.model-points svg {
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 15px;
+  height: 15px;
+  color: var(--leaf);
+}
+.model-points strong { color: var(--ink); font-weight: 600; }
+.model-facts {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px 26px 12px;
+}
+.model-facts dt {
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--trunk);
+}
+.model-facts dd {
+  margin: 2px 0 16px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.model-facts dd small { display: block; font-size: 13.5px; color: var(--ink-soft); }
+
+.models-note {
+  margin-top: 36px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .models-hero { padding: 64px 0 56px; }
+  .models-index { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; }
+  .model-layout { grid-template-columns: 1fr; gap: 26px; }
+  .models-promise-grid { grid-template-columns: 1fr; gap: 14px; }
+  .models-promise-card { padding: 24px 22px; }
+  .models-promise-card h3 { font-size: 22px; }
+  .model-tagline { font-size: 17.5px; }
+}
+
 /* Keep motion overrides after all component and open-state rules. */
 @media (prefers-reduced-motion: reduce) {
   .eq-bar { animation: none; }
@@ -1928,5 +2131,5 @@ html[lang="en"] .warmly-hero-copy h1 { flex-direction: row; }
   .music-home-banner, .music-banner-scene, .music-btn-primary,
   .music-series-card, .series-banner-art img, .series-cta-btn,
   .video-card, .video-card-thumb img, .video-play-btn,
-  .music-final-btn { transition: none; }
+  .music-final-btn, .models-index a { transition: none; }
 }

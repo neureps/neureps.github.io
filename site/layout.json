@@ -14,6 +14,7 @@
       "about": "회사 소개", "services": "하는 일", "apps": "앱", "music": "뮤직", "contact": "문의",
       "features": "주요 기능", "friends": "다섯 친구", "app_privacy": "프라이버시",
       "series": "두 시리즈", "notes": "룸메이트 쪽지", "listen": "대표 플레이리스트", "warmly": "온기 앱",
+      "license": "라이선스", "approach": "만드는 방식",
       "privacy": "개인정보처리방침", "support": "지원", "registration": "사업자등록번호"
     },
     "en": {
@@ -21,6 +22,7 @@
       "about": "About", "services": "Services", "apps": "Apps", "music": "Music", "contact": "Contact",
       "features": "Features", "friends": "Five friends", "app_privacy": "Privacy",
       "series": "Series", "notes": "Roommate Notes", "listen": "Featured Playlists", "warmly": "Warmly App",
+      "license": "License", "approach": "Approach",
       "privacy": "Privacy Policy", "support": "Support", "registration": "Business registration no."
     }
   },
@@ -28,6 +30,7 @@
     "": [["#about", "about"], ["#services", "services"], ["#apps", "apps"], ["#contact", "contact"]],
     "warmly": [["#features", "features"], ["#friends", "friends"], ["#privacy", "app_privacy"], ["/support/", "support"]],
     "music": [["#series", "series"], ["#notes", "notes"], ["#listen", "listen"], ["/warmly/", "warmly"], ["/support/", "support"]],
+    "models": [["#license", "license"], ["#approach", "approach"], ["/support/", "support"]],
     "privacy": [["/#about", "about"], ["/#services", "services"], ["/support/", "support"]],
     "support": [["/#about", "about"], ["/#services", "services"], ["/privacy/", "privacy"]]
   }
